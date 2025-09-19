@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Переменные дизайн-системы */
+:root {
+  --font-family-base: 'Roboto', sans-serif;
+  --font-family-heading: 'Manrope', sans-serif;
+
+  /* Типографическая шкала (модульное соотношение 1.25) */
+  --font-size-xl: 48px;
+  --font-size-lg: 36px;
+  --font-size-md: 24px;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+
+  /* Система сетки с шагом 8pt */
+  --spacing-0: 0px;
+  --spacing-1: 8px;
+  --spacing-2: 16px;
+  --spacing-3: 24px;
+  --spacing-4: 32px;
+
+  /* Цветовая палитра (заполнители, будут обновляться для каждого клиента) */
+  --color-primary: #4a90e2; /* Основной цвет по умолчанию */
+  --color-neutral-50: #f8f9fa; /* Очень светлый фон */
+  --color-neutral-100: #e9ecef; /* Светлые границы, фон для секций */
+  --color-neutral-300: #ced4da; /* Обычные границы, разделители */
+  --color-neutral-500: #6c757d; /* Второстепенный текст (подписи, мета-инфо) */
+  --color-neutral-700: #495057; /* Основной текст */
+  --color-neutral-900: #212529; /* Заголовки, самый темный текст */
+  --color-success: #198754; /* Зеленый */
+  --color-error: #dc3545; /* Красный */
+  --color-warning: #ffc107; /* Желтый */
+
+  /* Стили кнопок */
+  .btn-primary {
+    @apply bg-[--color-primary] text-white px-[var(--spacing-2)] py-[calc(var(--spacing-1)+2px)] rounded-[4px];
+  }
+  .btn-secondary {
+    @apply border border-[--color-primary] text-[--color-primary] px-[var(--spacing-2)] py-[calc(var(--spacing-1)+2px)] rounded-[4px];
+  }
+  .btn-text {
+    @apply text-[--color-primary] px-[var(--spacing-0)] py-[var(--spacing-0)] rounded-[4px];
+  }
+}
+
+/* Базовые стили */
+body {
+  @apply font-[--font-family-base] text-[--font-size-base] text-[--color-neutral-700];
+  margin: 0;
+  padding: var(--spacing-0);
+}
+
+h1 {
+  @apply text-[--font-size-xl] font-[--font-family-heading];
+}
+h2 {
+  @apply text-[--font-size-lg] font-[--font-family-heading];
+}
+h3 {
+  @apply text-[--font-size-md] font-[--font-family-heading];
+}

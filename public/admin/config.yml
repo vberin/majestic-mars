@@ -1,0 +1,49 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/assets/images"
+public_folder: "/assets/images"
+
+collections:
+  # Настройки для посадочной страницы
+  - name: "landing_page"
+    label: "Посадочная страница"
+    files:
+      - file: "src/content/landing.json"
+        label: "Контент главной страницы"
+        name: "main"
+        fields:
+          - { label: "Заголовок на первом экране", name: "hero_headline", widget: "string" }
+          - { label: "Подзаголовок", name: "hero_subheadline", widget: "text" }
+          - { label: "Текст на главной кнопке", name: "hero_cta_text", widget: "string" }
+          - { label: "Логотипы клиентов (соц. доказательство)", name: "social_proof_logos", widget: "list", field: { label: "Логотип", name: "logo", widget: "image" } }
+          - { label: "Заголовок блока 'Проблема'", name: "problem_headline", widget: "string" }
+          - { label: "Описание проблемы", name: "problem_text", widget: "text" }
+          - { label: "Список услуг/решений", name: "solutions", widget: "list", fields: [
+              { label: "Название услуги", name: "title", widget: "string" },
+              { label: "Описание/Выгода", name: "description", widget: "text" }
+            ]}
+          - { label: "Заголовок блока 'Процесс'", name: "process_headline", widget: "string" }
+          - { label: "Шаги процесса", name: "process_steps", widget: "list", fields: [
+              { label: "Шаг", name: "step", widget: "string" }
+            ]}
+          - { label: "Часто задаваемые вопросы (FAQ)", name: "faq", widget: "list", fields: [
+              { label: "Вопрос", name: "question", widget: "string" },
+              { label: "Ответ", name: "answer", widget: "text" }
+            ]}
+          - { label: "Финальный призыв к действию", name: "final_cta_headline", widget: "string" }
+
+  # Настройки для блога (модель Столп-Кластер)
+  - name: "blog"
+    label: "Блог"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Заголовок статьи", name: "title", widget: "string" }
+      - { label: "Дата публикации", name: "pubDate", widget: "datetime" }
+      - { label: "Описание (для SEO)", name: "description", widget: "string" }
+      - { label: "Главное изображение", name: "heroImage", widget: "image" }
+      - { label: "Текст статьи", name: "body", widget: "markdown" }
+      - { label: "Это 'Страница-столп'?", name: "is_pillar", widget: "boolean", default: false }
